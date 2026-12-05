@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="API KRS")
@@ -69,4 +69,35 @@ def tambah_matkul(data: MatkulIn):
 
 
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
+
+@app.put("/matkul/{kode}")
+def ubah_matkul(kode: str, data: MatkulIn):
+    for i, matkul in enumerate(DATA):
+        if matkul["kode"] == kode:
+            DATA[i] = {
+                "kode": kode,
+                "nama": data.nama,
+                "sks": data.sks
+            }
+            return DATA[i]
+
+    raise HTTPException(
+        status_code=404,
+        detail="Mata kuliah tidak ditemukan"
+    )
+
+
+@app.delete("/matkul/{kode}", status_code=204)
+def hapus_matkul(kode: str):
+    for i, matkul in enumerate(DATA):
+        if matkul["kode"] == kode:
+            DATA.pop(i)
+            return Response(status_code=204)
+
+    raise HTTPException(
+        status_code=404,
+        detail="Mata kuliah tidak ditemukan"
+    )
+
+
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
