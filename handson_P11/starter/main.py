@@ -31,6 +31,10 @@ class MatkulIn(BaseModel):
 def beranda():
     return {"pesan": "API KRS berjalan"}
 
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"Halo, {nama}! apa kabar cuy."}
+
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 
 A = 5
