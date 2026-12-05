@@ -1,45 +1,96 @@
 # Tugas Pengembangan Aplikasi dan Web
 
-Repository ini berisi kumpulan tugas Pengembangan Aplikasi dan Web dari kelas
-RA. Setiap folder tugas berisi source code, aset, dan dokumentasi yang
-berkaitan dengan program yang dibuat.
+Repository ini berisi kumpulan tugas mata kuliah Pengembangan Aplikasi dan Web dari kelas RA. Setiap folder tugas berisi source code, aset, dan dokumentasi yang berkaitan dengan praktikum.
 
 ## Informasi Mahasiswa
 
 - **Nama:** Ridho Maulana Saputra
-- **NIM:** 12140090
+- **NIM:** 124140090
 - **Mata Kuliah:** Pengembangan Aplikasi dan Web
 - **Kelas:** RA
 
 ## Daftar Tugas
 
-### Tugas 2 - Website ITERA
+### Tugas 2 — Website ITERA
 
-Folder [`tugas2_PAW`](./tugas2_PAW) berisi website HTML sederhana tentang
-Institut Teknologi Sumatera (ITERA). Di dalamnya terdapat:
+Folder [`task_2`](./task_2) berisi website HTML sederhana tentang Institut Teknologi Sumatera (ITERA).
 
-- Halaman utama pada [`index.html`](./tugas2_PAW/index.html)
-- Halaman berita pada [`berita.html`](./tugas2_PAW/berita.html)
-- Logo ITERA pada folder `img`
-- Dokumentasi PDF pada folder `docs`
-- Hasil validasi W3C pada folder `W3C Validator`
+Isi folder:
+- `index.html` — Halaman utama website.
+- `berita.html` — Halaman berita.
+- `img/` — Aset gambar dan logo ITERA.
+- `docs/` — Dokumentasi PDF.
+- `W3C Validator/` — Hasil validasi HTML.
 
-Dokumentasi tugas dapat dibaca pada
-[`tugas2_PAW/README.md`](./tugas2_PAW/README.md).
+Dokumentasi lengkap tersedia pada [`task_2/README.md`](./task_2/README.md).
 
-### Task 3 - Pendaftaran Membership Gym Belwis
+### Tugas 3 — Pendaftaran Membership Gym Belwis
 
 Folder [`task_3`](./task_3) berisi website pendaftaran membership Gym Belwis.
-Website ini terdiri dari:
 
-- [`task_3/index.html`](./task_3/index.html): formulir pendaftaran membership
-- [`task_3/detail.html`](./task_3/detail.html): halaman detail pendaftar
-- [`task_3/style.css`](./task_3/style.css): stylesheet dan tampilan responsif
-- [`task_3/docs`](./task_3/docs): screenshot halaman dan laporan PDF
+Isi folder:
+- `index.html` — Formulir pendaftaran membership.
+- `detail.html` — Halaman detail pendaftar.
+- `style.css` — Stylesheet dan tampilan responsif.
+- `docs/` — Screenshot halaman dan laporan PDF.
 
-Dokumentasi lengkap task 3 tersedia pada
-[`task_3/README.md`](./task_3/README.md).
+Dokumentasi lengkap tersedia pada [`task_3/README.md`](./task_3/README.md).
 
-## Repository
+### Hands-on P11 — FastAPI
 
-[https://github.com/udinvoldigoad/Tugas_PAW_RA.git](https://github.com/udinvoldigoad/Tugas_PAW_RA.git)
+Folder [`handson_P11`](./handson_P11) berisi implementasi REST API menggunakan FastAPI untuk mengelola data mata kuliah.
+
+Materi yang dikerjakan:
+
+- **TODO 1 — GET:** Mengambil daftar mata kuliah dengan filter SKS dan batas jumlah data.
+- **TODO 2 — GET Detail:** Mengambil detail mata kuliah berdasarkan kode dan menangani HTTP 404.
+- **TODO 3 — POST:** Menambahkan mata kuliah menggunakan validasi Pydantic, HTTP 201, dan HTTP 409 untuk kode duplikat.
+- **TODO 4 — PUT dan DELETE:** Memperbarui dan menghapus data mata kuliah.
+- **Tingkat 3 — CORS:** Mengonfigurasi CORSMiddleware untuk mengizinkan akses dari `http://localhost:3000`.
+
+Teknologi yang digunakan:
+- Python
+- FastAPI
+- Pydantic
+- Uvicorn
+- Swagger UI
+
+Pengujian API dilakukan menggunakan Swagger UI melalui `/docs`, termasuk pengujian validasi data dan status HTTP.
+
+Dokumentasi lengkap, source code, dan bukti pengujian tersedia pada [`handson_P11/README.md`](./handson_P11/README.md).
+
+## Struktur Repository
+
+```text
+Tugas_PAW_RA/
+│
+├── task_2/
+│   ├── docs/
+│   ├── img/
+│   ├── W3C Validator/
+│   ├── berita.html
+│   ├── index.html
+│   └── README.md
+│
+├── task_3/
+│   ├── docs/
+│   ├── detail.html
+│   ├── index.html
+│   ├── style.css
+│   └── README.md
+│
+├── handson_P11/
+│   ├── starter/
+│   │   ├── main.py
+│   │   └── requirements.txt
+│   ├── dokumentasi/
+│   ├── Lembar Hands-on P11.pdf
+│   └── README.md
+│
+├── .gitignore
+└── README.md
+```
+
+## Repository GitHub
+
+[https://github.com/udinvoldigoad/Tugas_PAW_RA](https://github.com/udinvoldigoad/Tugas_PAW_RA)
