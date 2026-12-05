@@ -26,6 +26,11 @@ class MatkulIn(BaseModel):
     nama: str = Field(min_length=3)
     sks: int = Field(ge=1, le=6)
 
+class MatkulOut(BaseModel):
+    kode: str = Field(pattern=r"^IF\d{2}-\d{5}$")
+    nama: str = Field(min_length=3)
+    sks: int = Field(ge=1, le=6)
+
 
 @app.get("/")
 def beranda():
