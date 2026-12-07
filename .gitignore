@@ -1,3 +1,5 @@
+# Kredensial database
+.env
 
 # Python virtual environment
 .venv/

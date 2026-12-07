@@ -1,0 +1,11 @@
+-- =====================================================
+-- Hands-on P12 - Ridho Maulana Saputra (124140090)
+-- Basis data: krs_124140090
+-- =====================================================
+
+-- Bagian 1 No.1: setup basis data (dijalankan di terminal)
+-- createdb -U postgres -O ridho krs_124140090
+-- psql -U ridho -h localhost -d krs_124140090
+-- \i schema.sql
+-- \i seed.sql
+-- \dt
