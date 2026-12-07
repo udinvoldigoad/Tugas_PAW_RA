@@ -9,3 +9,23 @@
 -- \i schema.sql
 -- \i seed.sql
 -- \dt
+
+-- Bagian 1 No.2: tambah data diri dan ambil 3 mata kuliah (semester 3)
+INSERT INTO mahasiswa (nim, nama)
+VALUES ('124140090', 'Ridho Maulana Saputra');
+
+INSERT INTO krs (mahasiswa_id, matkul_id, semester)
+SELECT m.id, k.id, 3
+FROM mahasiswa m
+CROSS JOIN matkul k
+WHERE m.nim = '124140090'
+  AND k.kode IN ('IF25-22014', 'IF25-21012', 'IF25-21020');
+
+-- Cek hasil
+SELECT * FROM mahasiswa WHERE nim = '124140090';
+
+SELECT k.kode, k.nama, k.sks, krs.semester
+FROM krs
+JOIN matkul k ON k.id = krs.matkul_id
+JOIN mahasiswa m ON m.id = krs.mahasiswa_id
+WHERE m.nim = '124140090';
