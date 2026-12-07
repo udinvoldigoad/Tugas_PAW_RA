@@ -29,3 +29,13 @@ FROM krs
 JOIN matkul k ON k.id = krs.matkul_id
 JOIN mahasiswa m ON m.id = krs.mahasiswa_id
 WHERE m.nim = '124140090';
+
+-- Bagian 1 No.3: KRS lengkap semester 3 (JOIN tiga tabel)
+SELECT m.nama AS mahasiswa,
+       k.nama AS mata_kuliah,
+       k.sks
+FROM krs
+JOIN mahasiswa m ON m.id = krs.mahasiswa_id
+JOIN matkul k    ON k.id = krs.matkul_id
+WHERE krs.semester = 3
+ORDER BY m.nama, k.nama;
