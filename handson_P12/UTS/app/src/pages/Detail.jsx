@@ -17,10 +17,13 @@ export default function Detail() {
     )
   }
 
-  const konfirmasiHapus = () => {
-    if (window.confirm(`Hapus "${item.judul}"?`)) {
-      hapus(item.id)
+  const konfirmasiHapus = async () => {
+    if (!window.confirm(`Hapus "${item.judul}"?`)) return
+    try {
+      await hapus(item.id)
       navigate('/koleksi')
+    } catch (err) {
+      alert(`Gagal menghapus: ${err.message}`)
     }
   }
 
@@ -31,13 +34,14 @@ export default function Detail() {
         <dt>Kategori</dt>
         <dd>{item.kategori}</dd>
         <dt>Penulis</dt>
-        <dd>{item.penulis}</dd>
+        <dd>{item.penulis ?? '-'}</dd>
         <dt>Tahun Terbit</dt>
-        <dd>{item.tahunTerbit}</dd>
+        <dd>{item.tahunTerbit ?? '-'}</dd>
         <dt>Status</dt>
         <dd>{item.status}</dd>
       </dl>
       <div className="aksi">
+        <Link to={`/koleksi/${item.id}/ubah`}>Ubah</Link>
         <button type="button" onClick={konfirmasiHapus}>
           Hapus
         </button>

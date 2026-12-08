@@ -14,7 +14,13 @@ test('rute tidak dikenal menampilkan 404', () => {
   expect(screen.getByRole('heading', { name: '404' })).toBeInTheDocument()
 }) */
 
-vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => data }))
+// Tiruan API: /kategori mengembalikan daftar kategori, selain itu daftar buku
+const kategori = [...new Set(data.map((b) => b.kategori))].map((nama, i) => ({ id: i + 1, nama }))
+vi.stubGlobal('fetch', async (url) => ({
+  ok: true,
+  status: 200,
+  json: async () => (String(url).endsWith('/kategori') ? kategori : data),
+}))
 
 function buka(rute) {
   render(
