@@ -28,3 +28,6 @@ export const ambilKategori = () => panggil('/kategori')
 export const tambahBuku = (data) => panggil('/buku', { method: 'POST', body: JSON.stringify(data) })
 export const ubahBuku = (id, data) => panggil(`/buku/${id}`, { method: 'PUT', body: JSON.stringify(data) })
 export const hapusBuku = (id) => panggil(`/buku/${id}`, { method: 'DELETE' })
+// signal dari AbortController supaya permintaan AI bisa dibatalkan
+export const saranKategori = (data, signal) =>
+  panggil('/buku/saran-kategori', { method: 'POST', body: JSON.stringify(data), signal })

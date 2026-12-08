@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import useKoleksi from '../hooks/useKoleksi.js'
+import SaranKategori from './SaranKategori.jsx'
 import '../pages/Tambah.css'
 
 const STATUS = ['Dimiliki', 'Sedang dibaca', 'Ingin dibeli']
@@ -59,6 +60,11 @@ export default function FormBuku({ judulHalaman, awal, labelTombol, onSimpan }) 
           </option>
         ))}
       </select>
+      <SaranKategori
+        judul={form.judul}
+        penulis={form.penulis ?? ''}
+        onPakai={(id) => setForm((f) => ({ ...f, kategoriId: String(id) }))}
+      />
 
       <label htmlFor="penulis">Penulis</label>
       <input id="penulis" name="penulis" value={form.penulis} onChange={ubah} />
