@@ -8,8 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run",
-    "cek": "node ../grader/periksa.mjs --lokal ."
+    "test": "vitest run"
   },
   "dependencies": {
     "react": "^19.3.1",
