@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
@@ -30,6 +30,10 @@ class MatkulIn(BaseModel):
     sks: int = Field(ge=1, le=6)
     deskripsi: str | None = None
 
+class MatkulUbah(BaseModel):
+    nama: str = Field(min_length=3)
+    sks: int = Field(ge=1, le=6)
+    deskripsi: str | None = None
 
 class MatkulOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
@@ -65,3 +69,32 @@ def tambah_matkul(data: MatkulIn, db: DB):
         raise HTTPException(status_code=409, detail="Kode mata kuliah sudah digunakan")
     db.refresh(baru)
     return baru
+
+def cari_matkul(db: Session, kode: str) -> Matkul:
+    matkul = db.scalar(select(Matkul).where(Matkul.kode == kode))
+    if matkul is None:
+        raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+    return matkul
+
+
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, data: MatkulUbah, db: DB):
+    matkul = cari_matkul(db, kode)
+    matkul.nama = data.nama
+    matkul.sks = data.sks
+    matkul.deskripsi = data.deskripsi
+    db.commit()
+    db.refresh(matkul)
+    return matkul
+
+
+@app.delete("/matkul/{kode}", status_code=204)
+def hapus_matkul(kode: str, db: DB):
+    matkul = cari_matkul(db, kode)
+    db.delete(matkul)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Mata kuliah masih dipakai di KRS")
+    return Response(status_code=204)
