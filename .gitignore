@@ -1,6 +1,10 @@
 # Kredensial database
 .env
 
+# Node / Vite
+node_modules/
+dist/
+
 # Python virtual environment
 .venv/
 **/.venv/
