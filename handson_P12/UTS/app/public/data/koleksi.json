@@ -1,0 +1,91 @@
+[
+  {
+    "id": "1",
+    "judul": "Laskar Pelangi",
+    "kategori": "Sastra Indonesia",
+    "penulis": "Andrea Hirata",
+    "tahunTerbit": 2005,
+    "status": "Dimiliki"
+  },
+
+  {
+    "id": "2",
+    "judul": "Atomic Habits",
+    "kategori": "Pengembangan Diri",
+    "penulis": "James Clear",
+    "tahunTerbit": 2018,
+    "status": "Sedang dibaca"
+  },
+
+  {
+    "id": "3",
+    "judul": "Filosofi Teras",
+    "kategori": "Filsafat",
+    "penulis": "Henry Manampiring",
+    "tahunTerbit": 2018,
+    "status": "Ingin dibeli"
+  },
+
+  {
+    "id": "4",
+    "judul": "Bumi Manusia",
+    "kategori": "Fiksi Sejarah",
+    "penulis": "Pramoedya Ananta Toer",
+    "tahunTerbit": 1980,
+    "status": "Dimiliki"
+  },
+
+  {
+    "id": "5",
+    "judul": "Sapiens: Riwayat Singkat Umat Manusia",
+    "kategori": "Sejarah / Sains",
+    "penulis": "Yuval Noah Harari",
+    "tahunTerbit": 2011,
+    "status": "Sedang dibaca"
+  },
+
+  {
+    "id": "6",
+    "judul": "Dunia Sophie",
+    "kategori": "Novel Filsafat",
+    "penulis": "Jostein Gaarder",
+    "tahunTerbit": 1991,
+    "status": "Ingin dibeli"
+  },
+
+  {
+    "id": "7",
+    "judul": "Sebuah Seni untuk Bersikap Bodo Amat",
+    "kategori": "Pengembangan Diri",
+    "penulis": "Mark Manson",
+    "tahunTerbit": 2016,
+    "status": "Dimiliki"
+  },
+
+  {
+    "id": "8",
+    "judul": "Gadis Kretek",
+    "kategori": "Fiksi Sejarah",
+    "penulis": "Ratih Kumala",
+    "tahunTerbit": 2012,
+    "status": "Dimiliki"
+  },
+
+  {
+    "id": "9",
+    "judul": "Psychology of Money",
+    "kategori": "Pengembangan Diri",
+    "penulis": "Morgan Housel",
+    "tahunTerbit": 2020,
+    "status": "Sedang dibaca"
+  },
+
+  {
+    "id": "10",
+    "judul": "Laut Bercerita",
+    "kategori": "Fiksi Sejarah",
+    "penulis": "Leila S. Chudori",
+    "tahunTerbit": 2017,
+    "status": "Ingin dibeli"
+  }
+]
