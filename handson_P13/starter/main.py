@@ -1,3 +1,4 @@
+import asyncio
 import os
 from typing import Literal
 
@@ -12,6 +13,7 @@ MODE = os.environ.get("LLM_MODE", "tiruan")
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "").rstrip("/")
 LLM_MODEL = os.environ.get("LLM_MODEL", "")
 LLM_API_KEY = os.environ.get("LLM_API_KEY", "")
+LLM_JEDA = float(os.environ.get("LLM_JEDA", "0"))  # detik, hanya dipakai di mode tiruan
 
 app = FastAPI(title="API Ringkas")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000"], allow_methods=["*"], allow_headers=["*"])
@@ -76,6 +78,7 @@ def buang_pagar_kode(teks: str) -> str:
 @app.post("/ringkas", response_model=Ringkasan)
 async def ringkas(masukan: TeksIn):
     if MODE == "tiruan":
+        await asyncio.sleep(LLM_JEDA)  # jeda buatan untuk menguji Batal dan server mati
         return CONTOH
 
     try:
